@@ -1,0 +1,55 @@
+{
+  "project": "Catraca",
+  "updatedAt": "2026-12-06",
+  "features": [
+    {
+      "id": "F1",
+      "name": "Events & Catalog",
+      "rules": ["R01", "R02", "R03", "R04"],
+      "status": "pending",
+      "report": null
+    },
+    {
+      "id": "F2",
+      "name": "Accounts & Access",
+      "rules": ["R13"],
+      "status": "pending",
+      "report": null
+    },
+    {
+      "id": "F3",
+      "name": "Payment Gateway",
+      "rules": ["R06", "R08", "R11"],
+      "status": "pending",
+      "report": null
+    },
+    {
+      "id": "F4",
+      "name": "Tickets & Purchase",
+      "rules": ["R05", "R06", "R07", "R08", "R09"],
+      "status": "pending",
+      "report": null
+    },
+    {
+      "id": "F5",
+      "name": "Partner API",
+      "rules": ["R02", "R05", "R06", "R07", "R11"],
+      "status": "pending",
+      "report": null
+    },
+    {
+      "id": "F6",
+      "name": "Check-in",
+      "rules": ["R10"],
+      "status": "pending",
+      "report": null
+    },
+    {
+      "id": "F7",
+      "name": "Dashboard",
+      "rules": ["R12"],
+      "status": "pending",
+      "report": null
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca
+      POSTGRES_DB: catraca
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catraca"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+  # app — product service (Node.js). To be defined in the base feature spec
+  # and the subsequent waves.
+  #
+  #   app:
+  #     build: ./app
+  #     depends_on:
+  #       db:
+  #         condition: service_healthy
+  #     ports:
+  #       - "3000:3000"
+  #     environment:
+  #       DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
+
+volumes:
+  pgdata:
