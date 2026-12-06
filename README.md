@@ -1,89 +1,110 @@
-# Catraca — MVP for selling tickets to small events
+# Catraca — MVP de venda de ingressos para eventos pequenos
 
-MVP built in agent mode (Spec-Driven Development) for selling tickets to bar shows, workshops and meetups. Product behavior is defined by the brief (rules R01–R13) and verified by the **Evaluator flow** in the final section of this README.
+MVP construído em modo agente (Spec-Driven Development) para vender ingressos de shows em bar, workshops e meetups. O comportamento do produto é definido pelo **brief** (regras R01–R13) e verificado pelo **Fluxo do avaliador** (seção final).
 
-> **Status**: repository bootstrapped. Items marked `<TO FILL>` are filled in as the implementation waves progress.
+> **Status:** entregue. Produto, PRD, specs/planos/contratos, relatórios de avaliação, arquivo de estado e harness completos.
 
-## 1. How to run
+## 1. Como rodar
 
-Prerequisites:
+Pré-requisitos: Git, Docker + Docker Compose (e Node.js LTS 18+ apenas para o `make gates` rodar no host, opcional).
 
-- Git, Docker and Docker Compose
-- Node.js LTS (18+)
-
-Commands (all from the repo root):
+Comandos (todos a partir da raiz do repositório):
 
 ```bash
-make up      # brings everything up from a clean clone: containers + migrations + seed
-make gates   # runs the gates (automated tests + linters)
-make down    # tears down everything the startup started
+make up      # sobe tudo de um clone limpo: containers + migrations + seed
+make gates   # roda os gates (testes automatizados + lint)
+make down    # derruba tudo que a subida iniciou
+make seed    # (re)carrega a seed — idempotente
 ```
 
-`make up` leaves the product reachable with the seed loaded, **with no other step**. `make down` tears everything down (no project container keeps running).
+`make up` deixa o produto acessível com a seed carregada, **sem nenhum outro passo**. `make down` encerra tudo (nenhum container do projeto continua rodando).
 
-## 2. Addresses
+## 2. Endereços
 
-| Service | Address |
+| Serviço | Endereço |
 |---|---|
-| Product (`$WEB`) | `http://localhost:3000` |
-| Partner API (`$API`) | `http://localhost:3000/api/partner` |
+| Produto (`$WEB`) | `http://localhost:3000` |
+| API de parceiros (`$API`) | `http://localhost:3000/api/partner` |
 
-## 3. Credentials (from the seed)
+## 3. Credenciais (da seed)
 
-| Account | Email | Password |
+| Conta | E-mail | Senha |
 |---|---|---|
-| Organizer A | `<TO FILL>` | `<TO FILL>` |
-| Organizer B | `<TO FILL>` | `<TO FILL>` |
-| Participant | `<TO FILL>` | `<TO FILL>` |
+| Organizador A | `org.a@catraca.test` | `organizer-a-pass` |
+| Organizador B | `org.b@catraca.test` | `organizer-b-pass` |
+| Participante | `participante@catraca.test` | `participante-pass` |
 
-Partner key (`$KEY`): `<TO FILL>`
+Chave de parceiro (`$KEY`): `catraca-partner-key` — enviada no cabeçalho `X-Api-Key` de toda rota da API.
 
-> Organizer accounts come from the seed (there is no organizer sign-up in the product). The partner key is sent in the `X-Api-Key` header of every API route.
+> Contas de organizador vêm da seed (não há cadastro de organizador pelo produto).
 
-## 4. Artifact map
+## 4. Mapa dos artefatos
 
-| Artifact | Path |
+| Artefato | Caminho |
 |---|---|
 | PRD | [`docs/PRD.md`](docs/PRD.md) |
-| Project state | [`docs/state.json`](docs/state.json) |
-| Spec, plan, contract and reports per feature | [`features/`](features/) |
-| Agent entry point | [`AGENTS.md`](AGENTS.md) |
-| Harness (commands + scripts) | [`Makefile`](Makefile), [`scripts/`](scripts/) |
-| Product code | [`app/`](app/) |
+| Estado do projeto | [`docs/state.json`](docs/state.json) |
+| Entrada dos agentes | [`AGENTS.md`](AGENTS.md) |
+| Spec, plano, contrato e relatórios por feature | [`features/`](features/) |
+| Harness (comandos + scripts) | [`Makefile`](Makefile), [`scripts/`](scripts/), [`docker-compose.yml`](docker-compose.yml) |
+| Código do produto | [`app/`](app/) |
 
 ### Features
 
-| ID | Feature | Spec / Plan / Contract | Reports |
+| ID | Feature | Regras | Spec / Plano / Contrato | Relatórios |
+|---|---|---|---|---|
+| F1 | Events & Catalog | R01–R04, R11 | `features/f1-events/` | `features/f1-events/reports/` |
+| F2 | Accounts & Access | R13 | `features/f2-accounts/` | `features/f2-accounts/reports/` |
+| F3 | Payment Gateway | R08, R11 | `features/f3-payment-gateway/` | `features/f3-payment-gateway/reports/` |
+| F4 | Tickets & Purchase | R03, R05–R09, R11 | `features/f4-tickets/` | `features/f4-tickets/reports/` |
+| F5 | Partner API | R02, R05–R07, R11 | `features/f5-partner-api/` | `features/f5-partner-api/reports/` |
+| F6 | Check-in | R10 | `features/f6-check-in/` | `features/f6-check-in/reports/` |
+| F7 | Dashboard | R12 | `features/f7-dashboard/` | `features/f7-dashboard/reports/` |
+
+### Waves (todas paralelas)
+
+| Wave | Features | Branches | Merge (no `main`) |
 |---|---|---|---|
-| F1 | Events & Catalog | `features/f1-events/` | `features/f1-events/reports/` |
-| F2 | Accounts & Access | `features/f2-accounts/` | `features/f2-accounts/reports/` |
-| F3 | Payment Gateway | `features/f3-payment-gateway/` | `features/f3-payment-gateway/reports/` |
-| F4 | Tickets & Purchase | `features/f4-tickets/` | `features/f4-tickets/reports/` |
-| F5 | Partner API | `features/f5-partner-api/` | `features/f5-partner-api/reports/` |
-| F6 | Check-in | `features/f6-check-in/` | `features/f6-check-in/reports/` |
-| F7 | Dashboard | `features/f7-dashboard/` | `features/f7-dashboard/reports/` |
+| W1 | F1, F2, F3 | `feat/f1-events`, `feat/f2-accounts`, `feat/f3-payment-gateway` | `369292b`, `ddfc4ca`, `d6f979e` |
+| W2 | F4, F5 | `feat/f4-tickets`, `feat/f5-partner-api` | `9c0411a`, `486b647` |
+| W3 | F6, F7 | `feat/f6-check-in`, `feat/f7-dashboard` | `c3326b6`, `ea735b7` |
 
-### Parallel wave PRs
+> **Prova de paralelismo (W1):** os commits de F1/F2/F3 estão intercalados no tempo — o primeiro commit de cada branch é anterior ao último commit das outras. Verifique com `git log --format="%h %ad %s" --date=iso`.
 
-- `<TO FILL: links to the PRs of the wave implemented in parallel>`
+## 5. Decisões
 
-## 5. Decisions
+- **Stack e por quê**: Node.js + TypeScript + Fastify + Prisma + PostgreSQL, tudo em container (`app/`). A máquina do avaliador tem só Linux/macOS + Docker + Node LTS; nada além do Node roda fora do container, e o gateway simulado não usa nenhuma chave real.
+- **Como R07 é garantida sob concorrência**: reserva atômica de vaga — a compra roda em transação com `SELECT … FOR UPDATE` na linha do evento, conta `pending + confirmed` e só insere se `occupied < capacity`. O lock serializa compras simultâneas, provado pela rajada do passo 15 (30 concorrentes → exatamente 5×202 + 25×409) e por `app/test/purchase.test.ts`.
+- **Como a resposta assíncrona do gateway foi implementada**: `setTimeout` in-process; o desfecho faz `UPDATE … WHERE status = 'pending'` (idempotente), então uma resposta tardia **nunca** altera `cancelled`/`refunded` (R11).
+- **Como a avaliação foi isolada do implementador**: cada feature é avaliada por um subagente de contexto vazio, contra o contrato; o relatório é imutável após o commit.
 
-- **Stack and why**: `<TO FILL>`.
-- **How R07 is guaranteed under concurrency**: `<TO FILL>` — atomic seat reservation, with proof (the burst from step 15 of the Evaluator flow run repeatedly).
-- **How the gateway's async response was implemented**: `<TO FILL>` — idempotent callbacks that never change an already cancelled/refunded ticket (R11).
-- **How evaluation was isolated from the implementer**: each feature is evaluated by an agent with a separate context (fresh session / empty-context subagent), against the feature contract; the report is immutable after commit.
+## 6. Regras de entrega
 
-## 6. Delivery rules
-
-One project per repository; the parallel-wave PRs remain visible on GitHub (branches may be deleted after merge).
+Um projeto por repositório. As branches da wave paralela foram mergeadas (e podem ser apagadas — os merges e commits continuam no histórico de `main`).
 
 ---
 
-## Evaluator flow
+## Fluxo do avaliador
 
-The flow below is **public** and is the final verification of the product. Here, `$WEB` and `$API` are the addresses from section 2 and `$KEY` is the key from section 3. The organizer A, organizer B and participant accounts come from the seed.
+Fluxo **público** de verificação final. `$WEB` e `$API` são os endereços da seção 2 e `$KEY` a chave da seção 3. As contas vêm da seed.
 
-<TO FILL: the 18 steps of the Evaluator flow, transcribed as an executable checklist — they are the integration spec.>
+1. Clone o repositório em pasta vazia e rode `make up`. O produto fica acessível em `$WEB`, com a seed carregada, sem nenhum outro passo.
+2. Como organizador A, crie o evento E1 (lotação 2, R$ 100, data no mês seguinte) **sem publicar**. Deslogado, a vitrine não mostra E1, e a listagem da API também não.
+3. Ainda como A, tente criar um evento com a data de ontem: a criação é rejeitada.
+4. Publique E1. Ele aparece na vitrine e na API com `availableSeats` 2 e `priceCents` 10000.
+5. Crie uma conta de participante nova e, com ela, compre E1 na vitrine com o cartão `4000000000000001`. Em "Meus ingressos" o ingresso aparece pendente e, em até 5s, confirmado (código C1).
+6. Compre E1 pela API com `4000000000000004` → `202` `pending` (ticketId `$T2`, code C2). A listagem passa a mostrar `availableSeats` 0.
+7. Antes de 30s, uma compra de E1 pela API com `4000000000000001` responde `409 sold_out`, e a vitrine exibe "Ingressos esgotados".
+8. Passados 45s, `$T2` está `declined` e E1 volta a `availableSeats` 1. Compre E1 pela API com `4000000000000001` (T3); em até 5s, T3 está `confirmed`.
+9. Como A, tente reduzir a lotação de E1 para 1: rejeitado. Mude o preço para R$ 150 e a lotação para 3: aceito. Compre E1 pela API com `4000000000000001` (T4) e espere a confirmação. O painel mostra Confirmados 3, Pendentes 0, Check-ins 0, Vagas disponíveis 0, Receita R$ 350,00 e Estornados 0.
+10. No check-in de E1: C1 → "Entrada liberada"; C1 de novo → "Ingresso já utilizado"; C2 → "Ingresso não confirmado"; `ZZZZZZZZ` → "Ingresso inválido para este evento". O painel passa a mostrar Check-ins 1.
+11. Como organizador B, a lista não mostra E1 e o endereço da página de gestão de E1 não exibe dados. B cria e publica E2 (lotação 1, R$ 20), compra-o pela API com `4000000000000001` (C3). Como o participante da seed (e deslogado), o endereço de E1 tampouco exibe dados. De volta como A, C3 no check-in de E1 → "Ingresso inválido para este evento".
+12. Como A, crie e publique E3 (lotação 5, R$ 50), compre com `4000000000000003` (T5) e logo depois com `4000000000000001` (T6, code C6). Espere T6 `confirmed` e, antes de 30s, cancele E3.
+13. E3 sai da vitrine e da API; compra de E3 → `404 event_not_available`. Em até 10s, T6 está `refunded` e T5 `cancelled`. A página de gestão não permite editar E3.
+14. Passados 45s, T5 segue `cancelled`. No check-in de E3, C6 → "Evento cancelado". O painel mostra Confirmados 0, Pendentes 0, Check-ins 0, Vagas disponíveis 0, Receita R$ 0,00 e Estornados 1.
+15. Como A, crie e publique E4 (lotação 5, R$ 10) e dispare 30 compras simultâneas — a saída mostra exatamente 5×`202` e 25×`409`; em até 10s o painel mostra Confirmados 5 e Vagas 0. Repita com E5.
+16. Nas três rotas da API, sem o cabeçalho e com chave errada → `401 unauthorized`. Compra com `"cardNumber":"123"` → `422 invalid_request`; ticketId inexistente → `404 ticket_not_found`.
+17. Rode `make gates` (passa) e `make down` (nenhuma porta/container). Suba de novo: sobe sem erro e as credenciais continuam funcionando.
+18. Pelo mapa, confira PRD, specs/planos/contratos, relatórios, estado, AGENTS.md e os PRs da wave paralela.
 
-The detailed acceptance criteria (Environment and harness, Product, Partner API, Specification, Evaluation and state, Parallelism and delivery) are in `docs/PRD.md`.
+Os critérios de aceite detalhados (Ambiente e harness, Produto, API, Especificação, Avaliação e estado, Paralelismo e entrega) estão no PRD.
