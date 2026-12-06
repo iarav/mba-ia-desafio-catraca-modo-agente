@@ -1,20 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
+cd "$(dirname "$0")/.."
 
-# Brings the product up from a clean clone: containers + migrations + seed.
-# Requirement: no other step beyond running this script.
-
-echo "==> Starting containers..."
+# Sobe o produto a partir de um clone limpo: containers + migrations + seed.
+# Requisito: nenhum outro passo além de rodar este script.
+echo "==> Starting containers (build + migrations + seed)..."
 docker compose up -d --build
 
-echo "==> Waiting for the database to be ready..."
-# TODO: wait for the 'db' service healthcheck (docker compose ps / pg_isready).
-
-echo "==> Running migrations..."
-# TODO: run the app migrations (app/).
-
-echo "==> Loading seed..."
-./scripts/seed.sh
+echo "==> Waiting for the app to be healthy..."
+until curl -fsS http://localhost:3000/health >/dev/null 2>&1; do
+  sleep 1
+done
 
 echo "==> Ready."
 echo "    Product:      http://localhost:3000"

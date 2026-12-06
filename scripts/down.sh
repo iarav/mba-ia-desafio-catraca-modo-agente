@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
+cd "$(dirname "$0")/.."
 
-# Tears down everything the startup started: no project container keeps running.
+# Derruba tudo que a subida iniciou: nenhum container do projeto continua rodando.
 echo "==> Stopping containers..."
 docker compose down
 
-# To also reset the data (empty database on next startup), uncomment:
+# Para também apagar os dados (banco vazio na próxima subida), descomente:
 # docker compose down -v
 
 echo "==> Environment torn down."
