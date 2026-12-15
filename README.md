@@ -63,13 +63,13 @@ Chave de parceiro (`$KEY`): `catraca-partner-key` — enviada no cabeçalho `X-A
 
 ### Waves (todas paralelas)
 
-| Wave | Features | Branches | Merge (no `main`) |
+| Wave | Features | Branches | PRs (merge no `main`) |
 |---|---|---|---|
-| W1 | F1, F2, F3 | `feat/f1-events`, `feat/f2-accounts`, `feat/f3-payment-gateway` | `369292b`, `ddfc4ca`, `d6f979e` |
-| W2 | F4, F5 | `feat/f4-tickets`, `feat/f5-partner-api` | `9c0411a`, `486b647` |
-| W3 | F6, F7 | `feat/f6-check-in`, `feat/f7-dashboard` | `c3326b6`, `ea735b7` |
+| W1 | F1, F2, F3 | `feat/f1-events`, `feat/f2-accounts`, `feat/f3-payment-gateway` | [#1](https://github.com/iarav/mba-ia-desafio-catraca-modo-agente/pull/1), [#2](https://github.com/iarav/mba-ia-desafio-catraca-modo-agente/pull/2), [#3](https://github.com/iarav/mba-ia-desafio-catraca-modo-agente/pull/3) |
+| W2 | F4, F5 | `feat/f4-tickets`, `feat/f5-partner-api` | [#4](https://github.com/iarav/mba-ia-desafio-catraca-modo-agente/pull/4), [#5](https://github.com/iarav/mba-ia-desafio-catraca-modo-agente/pull/5) |
+| W3 | F6, F7 | `feat/f6-check-in`, `feat/f7-dashboard` | [#6](https://github.com/iarav/mba-ia-desafio-catraca-modo-agente/pull/6), [#7](https://github.com/iarav/mba-ia-desafio-catraca-modo-agente/pull/7) |
 
-> **Prova de paralelismo (W1):** os commits de F1/F2/F3 estão intercalados no tempo — o primeiro commit de cada branch é anterior ao último commit das outras. Verifique com `git log --format="%h %ad %s" --date=iso`.
+> **Prova de paralelismo (W1):** os PRs #1/#2/#3 foram abertos em paralelo; os commits de cada feature estão intercalados no tempo — o primeiro commit de cada PR é anterior ao último commit dos outros. Verifique com `git log --format="%h %ad %s" --date=iso` (procure `feat(f1)`, `feat(f2)`, `feat(f3)` e seus `docs(...)`).
 
 ## 5. Decisões
 
@@ -80,7 +80,7 @@ Chave de parceiro (`$KEY`): `catraca-partner-key` — enviada no cabeçalho `X-A
 
 ## 6. Regras de entrega
 
-Um projeto por repositório. As branches da wave paralela foram mergeadas (e podem ser apagadas — os merges e commits continuam no histórico de `main`).
+Um projeto por repositório. As 7 features foram integradas à `main` por PRs (links na seção 4), que continuam visíveis no GitHub; as branches podem ser apagadas depois do merge.
 
 ---
 
